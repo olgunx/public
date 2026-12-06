@@ -1,12 +1,12 @@
 {
-  "version": "1.0.14",
-  "versionCode": 15,
-  "releaseDate": "2026-11-30",
+  "version": "1.0.15",
+  "versionCode": 16,
+  "releaseDate": "2026-12-06",
   "minAndroidSdk": 24,
   "downloadUrl": "https://raw.githubusercontent.com/olgunx/public/main/doorlink-release.apk",
   "fallbackUrl": "https://github.com/olgunx/doorlink/releases/latest/download/app-release.apk",
   "changelog": {
-    "en": "• Fixed BLE scan thrashing & false 'Out of Range' drops after Manual Unlock (aligned 7s manual cooldown)\n• Added Shelly Gen3 Wi-Fi pairing & Protocol v2 support\n• Improved Paired Locks card layout (#16) and added active pinned-lock chip with one-tap unpin\n• Automatic lock key reconciliation by chipId & hardened sensor/relay safety (#17)",
-    "tr": "• Manuel Kilit Açma sonrası BLE tarama çakışması ve hatalı 'Menzil Dışı' düşmesi düzeltildi (7 sn bekleme uyumu)\n• Shelly Gen3 Wi-Fi eşleştirme ve Protokol v2 desteği eklendi\n• Eşleşen Kilitler kart düzeni iyileştirildi (#16) ve tek dokunuşla sabitleme kaldırma eklendi\n• chipId ile otomatik anahtar senkronizasyonu ve sensör/röle güvenliği artırıldı (#17)"
+    "en": "• Added in-app Lock Device Firmware Update (Wi-Fi OTA via DL_DOOR) with latest iOS-compatible (0xFCDC) binaries\n• Added per-lock BLE Auth Range (RSSI) control slider in Admin (0xFCDB)\n• Added Shelly 1 Gen3 LOREX power-gated mode, live board/sensor detection & dynamic Manual Unlock UI\n• Added iOS app support & Admin Clipboard Paste Invite button",
+    "tr": "• Uygulama içi Kilit Cihaz Yazılımı Güncelleme (DL_DOOR Wi-Fi OTA) ve iOS uyumlu (0xFCDC) güncel yazılımlar eklendi\n• Yönetici ekranına her kilit için BLE Yetki Mesafesi (RSSI) ayarı (0xFCDB) eklendi\n• Shelly 1 Gen3 LOREX güç kontrollü mod, canlı kart/sensör algılama ve dinamik Manuel Kilit Açma arayüzü eklendi\n• iOS desteği ve Yönetici ekranına panodan Davet Yapıştır butonu eklendi"
   }
 }
