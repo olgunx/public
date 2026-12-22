@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoorLink Access Invite</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #0f172a;
+        color: #f8fafc;
+      }
+      .card {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+      }
+      .muted {
+        color: #cbd5e1 !important;
+      }
+      .code-box {
+        background: #0f172a !important;
+        border-color: #334155 !important;
+        color: #e2e8f0 !important;
+      }
+      .btn-secondary {
+        background: #334155 !important;
+        color: #f8fafc !important;
+      }
+      .lock-pill {
+        background: #334155 !important;
+        color: #e2e8f0 !important;
+      }
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+    .logo {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: #334155;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .muted {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #475569;
+    }
+    .lock-pill {
+      display: inline-block;
+      margin: 0 auto 18px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: opacity 0.15s ease;
+    }
+    .btn:active {
+      opacity: 0.85;
+    }
+    .btn-primary {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .link-apk {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #0f766e;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    @media (prefers-color-scheme: dark) {
+      .link-apk {
+        color: #5eead4;
+      }
+    }
+    .code-box {
+      margin: 14px 0 18px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: #334155;
+      word-break: break-all;
+      max-height: 76px;
+      overflow-y: auto;
+      text-align: left;
+    }
+    .error-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">🔑</div>
+    <h1 id="title">DoorLink Access Invite</h1>
+    <p class="muted" id="subtitle">Tap the button below to activate your door access in DoorLink.</p>
+
+    <div id="valid-content" class="hidden">
+      <div class="lock-pill" id="locks-pill"></div>
+      <a id="open-btn" class="btn btn-primary" href="#">Open in DoorLink</a>
+      <button id="copy-btn" class="btn btn-secondary" type="button">Copy Activation Code</button>
+      <div class="code-box" id="code-preview"></div>
+      <a id="apk-link" class="link-apk" href="./doorlink-release.apk">Download DoorLink APK</a>
+    </div>
+
+    <div id="error-content" class="error-box hidden"></div>
+  </main>
+
+  <script>
+    (function () {
+      var isTr = (navigator.language || "").toLowerCase().indexOf("tr") === 0;
+
+      var t = isTr
+        ? {
+            title: "DoorLink Erişim Davetiyesi",
+            subtitle: "Kapı erişiminizi aktif etmek için DoorLink uygulamasını açın. (Kapıya ilk yaklaştığınızda telefonunuz otomatik kaydedilecektir.)",
+            openBtn: "DoorLink ile Aç",
+            copyBtn: "Kodu Kopyala",
+            copiedBtn: "Kopyalandı! DoorLink'i açın.",
+            apkLink: "DoorLink APK İndir",
+            locksPrefix: "Kilitler: ",
+            invalidMsg: "Bu bağlantıda geçerli bir DoorLink davet kodu (DLK1-...) bulunamadı. Lütfen yöneticinizden yeni bir davet bağlantısı isteyin."
+          }
+        : {
+            title: "DoorLink Access Invite",
+            subtitle: "Open DoorLink to activate your door access. (Your phone will register itself automatically on your first walk-up to the door.)",
+            openBtn: "Open in DoorLink",
+            copyBtn: "Copy Activation Code",
+            copiedBtn: "Copied! Open DoorLink.",
+            apkLink: "Download DoorLink APK",
+            locksPrefix: "Locks: ",
+            invalidMsg: "No valid DoorLink invite code (DLK1-...) was found in this link. Please ask your manager for a new invite link."
+          };
+
+      document.documentElement.lang = isTr ? "tr" : "en";
+      document.title = t.title;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("open-btn").textContent = t.openBtn;
+      document.getElementById("copy-btn").textContent = t.copyBtn;
+      document.getElementById("apk-link").textContent = t.apkLink;
+
+      var rawHash = window.location.hash ? window.location.hash.substring(1) : "";
+      var params = new URLSearchParams(rawHash);
+      var code = (params.get("c") || "").trim();
+      var locks = (params.get("l") || "").trim();
+
+      var validCode = /^DLK1-[A-Za-z0-9_-]+$/.test(code);
+      if (!validCode) {
+        var err = document.getElementById("error-content");
+        err.textContent = t.invalidMsg;
+        err.classList.remove("hidden");
+        return;
+      }
+
+      var locksPill = document.getElementById("locks-pill");
+      if (locks) {
+        locksPill.textContent = t.locksPrefix + locks;
+      } else {
+        locksPill.classList.add("hidden");
+      }
+
+      var encodedCode = encodeURIComponent(code);
+      var encodedLocks = encodeURIComponent(locks);
+      var customSchemeUrl = "doorlink://invite#c=" + encodedCode + (locks ? "&l=" + encodedLocks : "");
+      var isAndroid = /android/i.test(navigator.userAgent || "");
+      var buttonUrl = isAndroid
+        ? "intent://invite#c=" + encodedCode + (locks ? "&l=" + encodedLocks : "") + "#Intent;scheme=doorlink;package=com.example.doorlink;end"
+        : customSchemeUrl;
+
+      var openBtn = document.getElementById("open-btn");
+      openBtn.setAttribute("href", buttonUrl);
+
+      var previewText = (locks ? "Locks: " + locks + "\n" : "") + code;
+      document.getElementById("code-preview").textContent = previewText;
+
+      var copyBtn = document.getElementById("copy-btn");
+      copyBtn.addEventListener("click", function () {
+        var done = function () {
+          copyBtn.textContent = t.copiedBtn;
+          setTimeout(function () {
+            copyBtn.textContent = t.copyBtn;
+          }, 2500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(previewText).then(done).catch(function () {
+            fallbackCopy(previewText, done);
+          });
+        } else {
+          fallbackCopy(previewText, done);
+        }
+      });
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (e) {}
+        document.body.removeChild(ta);
+        onDone();
+      }
+
+      document.getElementById("valid-content").classList.remove("hidden");
+
+      setTimeout(function () {
+        window.location.href = customSchemeUrl;
+      }, 150);
+    })();
+  </script>
+</body>
+</html>
